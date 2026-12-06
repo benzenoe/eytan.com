@@ -283,6 +283,7 @@ ol.steps { padding-left:1.4rem; } ol.steps li { margin:0.5rem 0; line-height:1.6
     <a href="#booking">Booking</a>
     <a href="#fixes">Fixes</a>
     <a href="#cutover">Cutover</a>
+    <a href="#ssl">SSL</a>
     <a href="#checklist">Checklist</a>
     <button class="theme-toggle" onclick="toggleTheme()">☀ Light / ☾ Dark</button>
     <button onclick="openPdfModal()" class="nav-cta" style="background:#2B6166;border:none;cursor:pointer;">⬇ PDF</button>
@@ -296,7 +297,7 @@ ol.steps { padding-left:1.4rem; } ol.steps li { margin:0.5rem 0; line-height:1.6
     <div class="hero-logo"><img src="ashth-logo.png" alt="Ashth"></div>
     <div class="hero-badge"><span class="badge-dot"></span>Technical brief for the development team — 6 December 2026</div>
     <h1>ashth.eu<br><span>The European site on its own domain</span></h1>
-    <p>What Weingenious needs to build and switch so that the European ASHTH site is reached only as <strong style="color:var(--text);">www.ashth.eu</strong> and its subfolders: the four Luxembourg pages integrated into your design, host-based routing in the Next.js application, the SEO and compliance fixes, and the DNS cutover. It continues the Website Advisory Brief of 9 July 2026 and the setup request of 23 July 2026.</p>
+    <p>What Weingenious needs to build and switch so that the European ASHTH site is reached only as <strong style="color:var(--text);">www.ashth.eu</strong> and its subfolders: the four Luxembourg pages integrated into your design, host-based routing in the Next.js application, the SEO and compliance fixes, the SSL certificate, and the DNS cutover. It continues the Website Advisory Brief of 9 July 2026 and the setup request of 23 July 2026.</p>
     <div class="hero-stats">
       <div><span class="stat-val">4</span><span class="stat-lbl">Pages to integrate</span></div>
       <div><span class="stat-val">0</span><span class="stat-lbl">Redirects in the customer journey</span></div>
@@ -336,7 +337,7 @@ ol.steps { padding-left:1.4rem; } ol.steps li { margin:0.5rem 0; line-height:1.6
 
   <div class="highlight-gold">
     <h3>What this brief asks for, in one sentence</h3>
-    <p>Serve the European site natively on <strong>www.ashth.eu</strong> without any “/eu” in the URL, integrate our four Luxembourg pages at their existing paths and in your design, fix the European metadata, tags and consent, and switch the DNS once we have signed off a test on your server.</p>
+    <p>Serve the European site natively on <strong>www.ashth.eu</strong> without any “/eu” in the URL, integrate our four Luxembourg pages at their existing paths and in your design, fix the European metadata, tags and consent, <strong>acquire and install the SSL certificate for www.ashth.eu and ashth.eu on your server at your cost</strong>, and switch the DNS once we have signed off a test on your server.</p>
   </div>
 </section>
 
@@ -363,7 +364,7 @@ ol.steps { padding-left:1.4rem; } ol.steps li { margin:0.5rem 0; line-height:1.6
         <tr><td>ashth.com/eu</td><td><code>https://ashth.com/eu/*</code> and <code>https://www.ashth.com/eu/*</code> answer <strong>301</strong> to <code>https://www.ashth.eu/*</code>, same path, query string preserved. This keeps the links already published in our launch pages and emails working and moves the search ranking to the new domain.</td></tr>
         <tr><td>European visitors on ashth.com</td><td>The geolocation redirect that today sends EU visitors to /eu sends them to <code>https://www.ashth.eu/</code> (same path when it exists) with a 302. Keep a visible way back (“Shop the India site”) and remember the choice in a cookie, so nobody is trapped.</td></tr>
         <tr><td>ashth.lu</td><td>Redirects to https://www.ashth.eu/ (301). I do this at EuroDNS; the ashth.lu mail records must not be touched, they carry Kuntal's mailbox.</td></tr>
-        <tr><td>HTTPS</td><td>Everything on https; http answers 301 to https. Certificates for ashth.eu and www.ashth.eu issued and auto-renewed on your server (see <a href="#cutover" style="color:var(--blue);">section 5</a> for how to issue them before the DNS switch).</td></tr>
+        <tr><td>HTTPS and SSL</td><td>Everything on https; http answers 301 to https. One SSL certificate covering <strong>www.ashth.eu</strong> and <strong>ashth.eu</strong>, issued and auto-renewed on your server <strong>before</strong> the DNS switch. Full specification in <a href="#ssl" style="color:var(--blue);">section 5.2</a>.</td></tr>
         <tr><td>Hash parameters</td><td>Personal links carry their data after “#” (<code>#n=First</code>, <code>#i=…</code>, <code>#c=…</code>). Browsers keep the fragment across redirects, so the 301s above preserve them, provided the pages that read them (section 2) keep their paths.</td></tr>
       </tbody>
     </table>
@@ -469,14 +470,39 @@ ol.steps { padding-left:1.4rem; } ol.steps li { margin:0.5rem 0; line-height:1.6
     <h3><span class="spec-num">5.1</span> Weingenious — prepare the server (no public change yet)</h3>
     <ol class="steps">
       <li>Add <strong>www.ashth.eu</strong> and <strong>ashth.eu</strong> as hostnames of the application on your server (Plesk domain aliases and the Host matching in the Next.js middleware), with the routing of section 1.</li>
-      <li>Issue the TLS certificates <strong>before</strong> the switch using <strong>DNS validation</strong>: your Let's Encrypt client gives you <code>_acme-challenge</code> TXT records; add them in the ashth.eu zone at EuroDNS (you have access; Manoj holds the two-factor code). HTTP validation cannot succeed while the domain still points at GitHub. If you prefer HTTP validation, be ready to issue within minutes of the switch; the site must never be reachable over plain HTTP.</li>
+      <li>Issue the SSL certificate for www.ashth.eu and ashth.eu <strong>before</strong> the switch, as specified in 5.2 below.</li>
       <li>Build the four pages, the fixes and the redirects of sections 2 to 4.</li>
       <li>Test with a hosts-file entry (<code>www.ashth.eu → your server IP</code>) and send me the server IP so I can test the same way with <code>curl --resolve</code>. Go through the checklist in section 6 and send it back filled in.</li>
     </ol>
   </div>
 
+  <div class="spec-block" id="ssl">
+    <h3><span class="spec-num">5.2</span> SSL certificate — acquired, installed and paid for by Weingenious, before the switch</h3>
+    <div class="highlight-gold" style="margin:0 0 1.2rem;">
+      <h3>To be clear: the SSL certificate is Weingenious's responsibility</h3>
+      <p><strong>Weingenious acquires the SSL certificate for www.ashth.eu and ashth.eu, installs it on your server, keeps it renewed, and pays for it if a paid certificate is chosen.</strong> Ashth and I do not supply it: the certificate has to be issued for the server that serves the site, and that server is yours. It must be installed and tested <strong>before</strong> the DNS switch; the switch will not go ahead without it.</p>
+    </div>
+    <div class="spec-table">
+      <table>
+        <thead><tr><th>Point</th><th>Specification</th></tr></thead>
+        <tbody>
+          <tr><td>What</td><td>One certificate that covers both names, <strong>www.ashth.eu</strong> and <strong>ashth.eu</strong>, installed on the server that will serve the site. TLS 1.2 or higher, trusted by all browsers. A free Let's Encrypt certificate through the Plesk SSL/TLS extension is acceptable; if your setup needs a paid certificate (for example a wildcard or an OV certificate from your provider), that is your choice to make.</td></tr>
+          <tr><td>Who</td><td><strong>Weingenious acquires, installs and renews the certificate, and carries its cost</strong> if a paid certificate is used. It must live where the site is served, so we cannot issue it for you; the domain itself stays registered to Ashth at EuroDNS. Today a connection to your server for ashth.eu returns the server's default certificate (CN 27-lp.com), which is what visitors would see if the DNS changed now.</td></tr>
+          <tr><td>When</td><td><strong>Before the DNS switch, not after.</strong> The moment the records change, every browser reaches your server for www.ashth.eu. Without the certificate it shows a full-page security warning, and every link on the 250 printed cards and in the 323 emails fails.</td></tr>
+          <tr><td>How, while the DNS still points at our site</td><td>Use <strong>DNS validation</strong> (the ACME DNS-01 challenge). HTTP validation cannot succeed yet, because the domain does not resolve to your server. In Plesk, start the Let's Encrypt issuance for both names with the DNS challenge (or run <code>certbot --preferred-challenges dns</code> / <code>acme.sh --dns</code> on the server). It gives you two TXT records, <code>_acme-challenge.ashth.eu</code> and <code>_acme-challenge.www.ashth.eu</code>. Add them in the ashth.eu zone at EuroDNS (you have the access; Manoj gives the two-factor code), wait a few minutes for propagation, then complete the issuance. The certificate is then installed and ready, and nothing is visible to the public yet.</td></tr>
+          <tr><td>If DNS validation is not possible in your tooling</td><td>Issue by HTTP validation within minutes of the switch, with a developer at the keyboard at the agreed hour. This is the fallback, not the plan: it means a few minutes of browser warnings on go-live morning.</td></tr>
+          <tr><td>Renewal</td><td>Let's Encrypt certificates last 90 days. Renewal must be automatic and must cover both names; after the switch the normal HTTP validation works, because the domain then resolves to you. Please confirm the renewal job exists when you report the checklist.</td></tr>
+          <tr><td>Redirects on the certificate</td><td><code>http://ashth.eu</code>, <code>http://www.ashth.eu</code> and <code>https://ashth.eu</code> all answer 301 to <code>https://www.ashth.eu</code> on the same path. The bare domain therefore needs the certificate too, which is why both names are on it. HSTS may be added once the site has run cleanly for a week.</td></tr>
+          <tr><td>Test before the switch</td><td>From any machine, point the name at your server without touching public DNS (a hosts-file entry, or <code>curl -vI --resolve www.ashth.eu:443:&lt;your server IP&gt; https://www.ashth.eu/</code>). The certificate presented must name www.ashth.eu with no warning. I will run the same test from my side before giving the go.</td></tr>
+          <tr><td>ashth.lu</td><td>Nothing to do on your server. ashth.lu is not added as a hostname; its HTTPS redirect to www.ashth.eu is handled by the redirect service at EuroDNS, which already has its own certificate.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="why">Why it is its own section: the certificate is the one item that cannot be fixed after the fact without the public seeing it. Everything else in this brief can be corrected quietly after the switch; a missing certificate is visible to every visitor from the first minute.</div>
+  </div>
+
   <div class="spec-block">
-    <h3><span class="spec-num">5.2</span> Eytan — review and go</h3>
+    <h3><span class="spec-num">5.3</span> Eytan — review and go</h3>
     <ul class="deliverable-list">
       <li>I review every item of the checklist on your server, including a test booking (name “TEST …”), the personal-link pages, consent behaviour and the redirects.</li>
       <li>The day before the switch I lower the TTL of the ashth.eu records to 300 seconds and move the internal team tools to their own subdomain.</li>
@@ -485,7 +511,7 @@ ol.steps { padding-left:1.4rem; } ol.steps li { margin:0.5rem 0; line-height:1.6
   </div>
 
   <div class="spec-block">
-    <h3><span class="spec-num">5.3</span> The switch at EuroDNS (zone ashth.eu)</h3>
+    <h3><span class="spec-num">5.4</span> The switch at EuroDNS (zone ashth.eu)</h3>
     <div class="spec-table">
       <table>
         <thead><tr><th>Record</th><th>Today (GitHub Pages)</th><th>After the switch</th></tr></thead>
@@ -493,7 +519,7 @@ ol.steps { padding-left:1.4rem; } ol.steps li { margin:0.5rem 0; line-height:1.6
           <tr><td>A &nbsp;@</td><td>185.199.108.153 · 185.199.109.153 · 185.199.110.153 · 185.199.111.153</td><td>Your server's IPv4 (confirm it in writing; 31.97.205.224 is what ashth.com resolves to today)</td></tr>
           <tr><td>www</td><td>CNAME → benzenoe.github.io.</td><td>A → the same IPv4, or CNAME → a hostname you control</td></tr>
           <tr><td>MX / mail</td><td>none</td><td>none — ashth.eu has no mailboxes; do not add mail records</td></tr>
-          <tr><td>TXT</td><td>none</td><td>the ACME challenge records from 5.1, plus any Search Console verification</td></tr>
+          <tr><td>TXT</td><td>none</td><td>the two <code>_acme-challenge</code> TXT records from 5.2, plus any Search Console verification</td></tr>
           <tr><td>Everything else</td><td colspan="2">unchanged. In the <strong>ashth.lu</strong> zone, only the two URL-forward records (@ and www) change destination to https://www.ashth.eu/ as a permanent redirect; the MX, SPF, DKIM and DMARC records of ashth.lu carry Kuntal's mailbox and must not be edited.</td></tr>
         </tbody>
       </table>
@@ -503,10 +529,10 @@ ol.steps { padding-left:1.4rem; } ol.steps li { margin:0.5rem 0; line-height:1.6
   </div>
 
   <div class="spec-block">
-    <h3><span class="spec-num">5.4</span> Within the hour after the switch</h3>
+    <h3><span class="spec-num">5.5</span> Within the hour after the switch</h3>
     <ul class="deliverable-list">
       <li>Both sides verify the checklist URLs below from a European connection.</li>
-      <li>Weingenious: confirm the certificate is served for both hostnames and auto-renewal is scheduled; submit the sitemap in Search Console.</li>
+      <li>Weingenious: confirm the SSL certificate is served for both hostnames and the renewal job is scheduled; submit the sitemap in Search Console.</li>
       <li>Eytan: switch the Meta and Google campaign destinations and the email templates' image paths if anything changed; watch bookings and alerts for 24 hours.</li>
     </ul>
   </div>
@@ -522,7 +548,7 @@ ol.steps { padding-left:1.4rem; } ol.steps li { margin:0.5rem 0; line-height:1.6
       <thead><tr><th>#</th><th>Check</th><th>Expected</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>https://www.ashth.eu/</td><td>200, European home, EUR prices, no “/eu” in any link on the page</td></tr>
-        <tr><td>2</td><td>https://ashth.eu/ and http://www.ashth.eu/</td><td>301 → https://www.ashth.eu/ ; valid certificate on both hostnames</td></tr>
+        <tr><td>2</td><td>https://ashth.eu/ and http://www.ashth.eu/</td><td>301 → https://www.ashth.eu/ ; a valid SSL certificate naming both www.ashth.eu and ashth.eu, no browser warning, auto-renewal confirmed</td></tr>
         <tr><td>3</td><td>https://www.ashth.eu/eu/lab-grown-diamond-rings</td><td>301 → https://www.ashth.eu/lab-grown-diamond-rings</td></tr>
         <tr><td>4</td><td>https://ashth.com/eu/lab-grown-diamond-rings?x=1</td><td>301 → https://www.ashth.eu/lab-grown-diamond-rings?x=1</td></tr>
         <tr><td>5</td><td>https://ashth.com/ from a Luxembourg IP</td><td>302 → https://www.ashth.eu/ with a way back to the India site</td></tr>
