@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashth × Eytan Benzeno — ashth.eu Domain Cutover Brief</title>
+<style>
+:root {
+  --teal: #2B6166;
+  --navy: #0d1620;
+  --navy2: #1a2332;
+  --navy3: #243044;
+  --blue: #00a8e1;
+  --gold: #ffd93d;
+  --green: #00c48c;
+  --red: #ff6b6b;
+  --white: #f0f4f8;
+  --gray: #8899aa;
+  --border: rgba(255,255,255,0.08);
+  --bg: var(--navy);
+  --surface: var(--navy2);
+  --text: var(--white);
+  --text2: #c0ccd8;
+  --text3: var(--gray);
+}
+
+[data-theme="light"] {
+  --white: #0d1620;
+  --gray: #3a4e60;
+  --bg: #f0f4f7;
+  --surface: #ffffff;
+  --text: #0d1620;
+  --text2: #1e2e3e;
+  --text3: #3a4e60;
+  --border: rgba(0,0,0,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 60px;
+  background: rgba(13,22,32,0.97);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo img { height: 30px; }
+.nav-links { display: flex; align-items: center; gap: 1rem; }
+.nav-links a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--blue); color: #fff !important;
+  padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+}
+.theme-toggle {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--gray); cursor: pointer; padding: 0.3rem 0.75rem;
+  border-radius: 6px; font-size: 0.8rem; transition: all 0.2s;
+}
+.theme-toggle:hover { border-color: var(--blue); color: var(--blue); }
+
+/* HERO */
+.hero {
+  min-height: 70vh;
+  background: linear-gradient(180deg, #0d1620 0%, #1a2332 100%) !important;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 5rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,168,225,0.1) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 40% at 80% 80%, rgba(43,97,102,0.15) 0%, transparent 60%);
+}
+.hero-inner { position: relative; z-index: 1; max-width: 780px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border: 1px solid rgba(0,168,225,0.3); border-radius: 20px;
+  padding: 0.3rem 1rem; font-size: 0.78rem; color: var(--blue);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5rem;
+}
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: pulse 2s infinite; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; color: #fff; }
+.hero h1 span { color: var(--blue); }
+.hero p { font-size: 1.1rem; color: #8899aa; max-width: 620px; margin: 0 auto 2.5rem; }
+.hero-logo { margin-bottom: 2rem; }
+.hero-logo img { height: 40px; filter: invert(1) brightness(1.2); }
+
+.hero-stats {
+  display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+  margin-top: 2rem; padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.stat-val { font-size: 1.8rem; font-weight: 800; color: var(--blue); display: block; }
+.stat-lbl { font-size: 0.78rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* SECTIONS */
+section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--blue); margin-bottom: 0.75rem;
+}
+.section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--blue); }
+
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 1rem; color: var(--text); }
+h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+
+.lead { color: var(--text3); margin-bottom: 1.5rem; }
+
+/* PRIORITY BANNER */
+.priority-banner {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 0.25rem 0.8rem; border-radius: 20px; margin-bottom: 1rem;
+}
+.p-critical { background: rgba(255,107,107,0.12); color: var(--red); border: 1px solid rgba(255,107,107,0.3); }
+.p-high { background: rgba(255,217,61,0.1); color: var(--gold); border: 1px solid rgba(255,217,61,0.3); }
+.p-rec { background: rgba(0,196,140,0.1); color: var(--green); border: 1px solid rgba(0,196,140,0.3); }
+
+/* CARDS */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.75rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: rgba(0,168,225,0.3); transform: translateY(-3px); }
+.card-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+.card p { font-size: 0.9rem; color: var(--text3); margin-top: 0.4rem; }
+.tag {
+  display: inline-block; font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.06em; padding: 0.2rem 0.6rem; border-radius: 20px;
+  background: rgba(0,168,225,0.12); color: var(--blue); margin-top: 0.75rem;
+}
+
+/* SPEC BLOCKS */
+.spec-block {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.75rem; margin-top: 1.5rem;
+}
+.spec-block h3 { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+.spec-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+  background: rgba(0,168,225,0.12); color: var(--blue); font-size: 0.9rem; font-weight: 800;
+}
+.spec-block p { font-size: 0.92rem; color: var(--text2); margin-bottom: 0.75rem; }
+.spec-block .why {
+  font-size: 0.85rem; color: var(--text3); border-left: 3px solid var(--teal);
+  padding: 0.4rem 0 0.4rem 1rem; margin: 1rem 0 0.25rem; font-style: italic;
+}
+
+/* TABLES */
+.spec-table {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; margin-top: 1.25rem;
+}
+.spec-table table { width: 100%; border-collapse: collapse; }
+.spec-table th {
+  background: var(--navy3); padding: 0.75rem 1.1rem;
+  text-align: left; font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--gray);
+}
+.spec-table td {
+  padding: 0.8rem 1.1rem; border-top: 1px solid var(--border);
+  font-size: 0.9rem; color: var(--text2); vertical-align: top;
+}
+.spec-table td:first-child { font-weight: 600; color: var(--text); white-space: nowrap; }
+[data-theme="light"] .spec-table th { background: #e8edf2; color: #3a4e60; }
+
+/* CHECK LISTS */
+.deliverable-list { list-style: none; margin-top: 1rem; }
+.deliverable-list li {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+  font-size: 0.95rem; color: var(--text2);
+}
+.deliverable-list li:last-child { border-bottom: none; }
+.deliverable-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+.dropped-list { list-style: none; margin-top: 1rem; }
+.dropped-list li {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+  font-size: 0.92rem; color: var(--text3);
+}
+.dropped-list li:last-child { border-bottom: none; }
+.dropped-list li::before { content: '—'; color: var(--red); font-weight: 700; flex-shrink: 0; }
+
+/* HIGHLIGHT BOXES */
+.highlight-blue {
+  background: rgba(0,168,225,0.07); border: 1px solid rgba(0,168,225,0.2);
+  border-radius: 14px; padding: 1.5rem 1.75rem; margin-top: 1.5rem;
+}
+.highlight-gold {
+  background: rgba(255,217,61,0.07); border: 1px solid rgba(255,217,61,0.2);
+  border-radius: 14px; padding: 1.5rem 1.75rem; margin-top: 1.5rem;
+}
+.highlight-blue p, .highlight-gold p { font-size: 0.92rem; color: var(--text2); margin-top: 0.4rem; }
+
+/* FLOW DIAGRAM */
+.flow {
+  display: flex; align-items: stretch; gap: 0.5rem; flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.flow-step {
+  flex: 1; min-width: 130px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1rem; text-align: center;
+}
+.flow-step .f-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
+.flow-step .f-title { font-size: 0.8rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.05em; }
+.flow-step .f-desc { font-size: 0.78rem; color: var(--text3); margin-top: 0.25rem; }
+.flow-arrow { display: flex; align-items: center; color: var(--gray); font-size: 1.1rem; }
+
+/* FOOTER */
+footer {
+  background: var(--navy); border-top: 1px solid var(--border);
+  padding: 3rem 2rem; text-align: center;
+}
+footer p { font-size: 0.85rem; color: var(--gray); }
+.confidential-bar {
+  margin-top: 1.5rem; padding: 0.6rem 1rem;
+  background: rgba(255,217,61,0.05); border: 1px solid rgba(255,217,61,0.15);
+  border-radius: 8px; display: inline-block;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,217,61,0.5);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+@media (max-width: 768px) {
+  section { padding: 4rem 1.25rem; }
+  .hero { padding: 7rem 1.25rem 4rem; }
+  .hero-stats { gap: 1.5rem; }
+  .nav-links { gap: 0.5rem; }
+  .flow { flex-direction: column; }
+  .flow-arrow { justify-content: center; transform: rotate(90deg); }
+}
+
+/* LIGHT MODE OVERRIDES */
+[data-theme="light"] nav { background: rgba(13,22,32,0.98); }
+[data-theme="light"] .hero { background: linear-gradient(180deg,#0d1620 0%,#1a2332 100%) !important; }
+[data-theme="light"] footer { background: #0d1620; }
+[data-theme="light"] .card, [data-theme="light"] .spec-block { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+[data-theme="light"] .tag { background: rgba(43,97,102,0.1); color: var(--teal); }
+[data-theme="light"] .section-label { color: var(--teal); }
+[data-theme="light"] .section-label::before { background: var(--teal); }
+[data-theme="light"] .highlight-blue { background: rgba(43,97,102,0.06); border-color: rgba(43,97,102,0.2); }
+[data-theme="light"] .nav-cta { background: var(--teal) !important; }
+[data-theme="light"] .spec-num { background: rgba(43,97,102,0.1); color: var(--teal); }
+[data-theme="light"] .flow-step .f-title { color: var(--teal); }
+/* cutover brief: keep list items as flowing text */
+.deliverable-list li { display:block !important; position:relative; padding-left:1.7rem; }
+.deliverable-list li::before { position:absolute; left:0; top:0; }
+.deliverable-list li code, .spec-table code { font-family: ui-monospace, Menlo, monospace; font-size:0.86em; background: rgba(43,97,102,0.12); padding:0.05em 0.35em; border-radius:4px; word-break: break-word; }
+ol.steps { padding-left:1.4rem; } ol.steps li { margin:0.5rem 0; line-height:1.6; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo"><img src="ashth-logo.png" alt="Ashth" onerror="this.style.display='none'"></div>
+  <div class="nav-links">
+    <a href="#context">Context</a>
+    <a href="#architecture">Target</a>
+    <a href="#pages">Pages</a>
+    <a href="#booking">Booking</a>
+    <a href="#fixes">Fixes</a>
+    <a href="#cutover">Cutover</a>
+    <a href="#checklist">Checklist</a>
+    <button class="theme-toggle" onclick="toggleTheme()">☀ Light / ☾ Dark</button>
+    <button onclick="openPdfModal()" class="nav-cta" style="background:#2B6166;border:none;cursor:pointer;">⬇ PDF</button>
+    <a href="mailto:eytan@benzeno.com" class="nav-cta">Questions</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-logo"><img src="ashth-logo.png" alt="Ashth"></div>
+    <div class="hero-badge"><span class="badge-dot"></span>Technical brief for the development team — 6 December 2026</div>
+    <h1>ashth.eu<br><span>The European site on its own domain</span></h1>
+    <p>What Weingenious needs to build and switch so that the European ASHTH site is reached only as <strong style="color:var(--text);">www.ashth.eu</strong> and its subfolders: the four Luxembourg pages integrated into your design, host-based routing in the Next.js application, the SEO and compliance fixes, and the DNS cutover. It continues the Website Advisory Brief of 9 July 2026 and the setup request of 23 July 2026.</p>
+    <div class="hero-stats">
+      <div><span class="stat-val">4</span><span class="stat-lbl">Pages to integrate</span></div>
+      <div><span class="stat-val">0</span><span class="stat-lbl">Redirects in the customer journey</span></div>
+      <div><span class="stat-val">1</span><span class="stat-lbl">DNS switch, with rollback</span></div>
+      <div><span class="stat-val">323</span><span class="stat-lbl">Emails already linking to www.ashth.eu</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTEXT -->
+<section id="context">
+  <div class="section-label">Purpose &amp; Context</div>
+  <h2>What was agreed, and where we are</h2>
+  <p class="lead">The decision has been on record since the summer: <strong style="color:var(--text);">the European market is addressed as ashth.eu</strong>. The domain stays in the visitor's address bar through the whole journey, including payment. ashth.com remains the Indian and global home. This brief turns that decision into a build list.</p>
+
+  <div class="spec-table">
+    <table>
+      <thead><tr><th>Date</th><th>Reference</th><th>What it established</th></tr></thead>
+      <tbody>
+        <tr><td>9 Jul 2026</td><td>Website Advisory Brief (<a href="https://eytan.com/clients/ashth/ashth-website-brief.html" style="color:var(--blue);">online</a>, PDF sent to Kaivan)</td><td>“One Brand, Two Regional Experiences”: ashth.com unchanged for India; ashth.eu points to the European section, the catalogue and booking experience priced from the European price list. Division of work: the development team builds the European section and confirms the target; I repoint the domains at EuroDNS.</td></tr>
+        <tr><td>18–22 Jul 2026</td><td>“EU Website Updates” document (Mukesh) and my reply “Plan Confirmed &amp; Next Steps (ashth.com/eu)”</td><td>Build the European section at ashth.com/eu; the four Tier 1 items (booking flow, EUR price list, advertising tags, GDPR consent) accepted.</td></tr>
+        <tr><td>23 Jul 2026</td><td>“ashth.eu / ashth.lu — One Setup Request for Your Dev Team” (to Kaivan and Mukesh)</td><td>ashth.eu, www.ashth.eu, ashth.lu and www.ashth.lu to be configured as recognised hostnames on your hosting with SSL, serving the European content directly, no redirect: “ashth.eu becomes the front door to the European section itself.”</td></tr>
+        <tr><td>27 Aug 2026</td><td>“Tracking Setup for ashth.lu/eu — Meta, Google &amp; LinkedIn Tags” (to contact.ashth@gmail.com, seoweingenious@gmail.com, Kaivan)</td><td>The three European tags (Meta Pixel 2824744221232603, Google tag AW-18413406154, LinkedIn Insight 9620658), to fire only after consent.</td></tr>
+        <tr><td>11 Sep 2026</td><td>Strategy call recap (Niky, Kaivan, Kuntal, Mukesh)</td><td>“We promote ashth.eu only — it stays in the address bar through the entire customer journey, including payment; ashth.lu redirects to it.” Cookiebot on Consent Mode v2 for the EU, set up by Niky with the developers.</td></tr>
+        <tr><td>30 Oct 2026</td><td>WhatsApp group</td><td>EuroDNS access handed to Niky / Weingenious, with Manoj Narain holding the two-factor code.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.6rem;">State of play on 6 December 2026</h3>
+  <ul class="deliverable-list">
+    <li><strong>ashth.com/eu is live</strong> on your Next.js application (EUR prices confirmed on the category pages; EU visitors to ashth.com are sent to /eu by the geolocation middleware). Good.</li>
+    <li><strong>The hostnames have not been configured.</strong> A TLS connection to your server for ashth.eu still returns the server's default certificate, so the 23 July request is not yet done.</li>
+    <li><strong>ashth.eu is currently served by us</strong> from GitHub Pages: the launch home page, About Us, the launch event page, the private appointment booking and the thank-you page (repository github.com/benzenoe/ashth.eu). Everything printed and sent for the 3 December launch points there: 250 invitation cards with a QR code to https://www.ashth.eu/, the WhatsApp invitations, the RSVP reminders, and 323 follow-up emails going out this week with links to /thank-you/ and /appointment/.</li>
+    <li><strong>The European pages still carry the Indian site's metadata</strong> (“Buy India's Best Lab Grown Diamond Fine Jewellery Online”), canonical tags pointing at https://ashth.com, no European sitemap, the Mumbai address in the structured data, a link to the staging host in the footer, the Indian Facebook and LinkedIn accounts, and a booking page that returns “Page Not Found”. The tags of 27 August are not installed, and no consent banner exists. Details and the required fixes are in <a href="#fixes" style="color:var(--blue);">section 4</a>.</li>
+  </ul>
+
+  <div class="highlight-gold">
+    <h3>What this brief asks for, in one sentence</h3>
+    <p>Serve the European site natively on <strong>www.ashth.eu</strong> without any “/eu” in the URL, integrate our four Luxembourg pages at their existing paths and in your design, fix the European metadata, tags and consent, and switch the DNS once we have signed off a test on your server.</p>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+  <div class="section-label">1 · Target</div>
+  <h2>How the two sites fit together</h2>
+
+  <div class="flow">
+    <div class="flow-step"><div class="f-icon">🇪🇺</div><div class="f-title">www.ashth.eu</div><div class="f-desc">The European site. The only public address. No “/eu” anywhere.</div></div>
+    <div class="flow-arrow">↔</div>
+    <div class="flow-step"><div class="f-icon">⚙️</div><div class="f-title">One application</div><div class="f-desc">Your Next.js app serves both hosts; the host name selects the market.</div></div>
+    <div class="flow-arrow">↔</div>
+    <div class="flow-step"><div class="f-icon">🇮🇳</div><div class="f-title">ashth.com</div><div class="f-desc">India and global, unchanged. /eu/* redirects to www.ashth.eu/*.</div></div>
+  </div>
+
+  <div class="spec-table">
+    <table>
+      <thead><tr><th>Rule</th><th>Specification</th></tr></thead>
+      <tbody>
+        <tr><td>Canonical host</td><td><strong>https://www.ashth.eu</strong>. The bare domain https://ashth.eu answers with a 301 to the same path on www. Every card, message and email already uses www.ashth.eu.</td></tr>
+        <tr><td>No market prefix</td><td>On the www.ashth.eu host the application serves the European market at the root: a request for <code>/lab-grown-diamond-rings</code> is served internally from the EU locale (in Next.js, a middleware rewrite of <code>/path</code> to <code>/eu/path</code> keyed on the Host header). Visitors never see “/eu”. All links the application generates on this host are written without the prefix (menus, product cards, pagination, canonical and og:url tags, sitemap, feeds). A request for <code>/eu/…</code> on this host answers 301 to the same path without the prefix.</td></tr>
+        <tr><td>Market is fixed by the host</td><td>On www.ashth.eu the market is always Europe: EUR prices, European catalogue, Luxembourg contact details. No geolocation prompt, no automatic redirect away from this host, whatever the visitor's IP (the existing <code>ath_country_code</code> cookie logic is bypassed or pinned on this host).</td></tr>
+        <tr><td>ashth.com/eu</td><td><code>https://ashth.com/eu/*</code> and <code>https://www.ashth.com/eu/*</code> answer <strong>301</strong> to <code>https://www.ashth.eu/*</code>, same path, query string preserved. This keeps the links already published in our launch pages and emails working and moves the search ranking to the new domain.</td></tr>
+        <tr><td>European visitors on ashth.com</td><td>The geolocation redirect that today sends EU visitors to /eu sends them to <code>https://www.ashth.eu/</code> (same path when it exists) with a 302. Keep a visible way back (“Shop the India site”) and remember the choice in a cookie, so nobody is trapped.</td></tr>
+        <tr><td>ashth.lu</td><td>Redirects to https://www.ashth.eu/ (301). I do this at EuroDNS; the ashth.lu mail records must not be touched, they carry Kuntal's mailbox.</td></tr>
+        <tr><td>HTTPS</td><td>Everything on https; http answers 301 to https. Certificates for ashth.eu and www.ashth.eu issued and auto-renewed on your server (see <a href="#cutover" style="color:var(--blue);">section 5</a> for how to issue them before the DNS switch).</td></tr>
+        <tr><td>Hash parameters</td><td>Personal links carry their data after “#” (<code>#n=First</code>, <code>#i=…</code>, <code>#c=…</code>). Browsers keep the fragment across redirects, so the 301s above preserve them, provided the pages that read them (section 2) keep their paths.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="why">Why not keep ashth.com/eu and only add an alias: an alias that still shows “/eu” fails the decision of 11 September, splits search ranking between two URLs for every page, and leaves the printed QR codes and 323 emails pointing at a different host than the one Google indexes.</div>
+</section>
+
+<!-- PAGES -->
+<section id="pages">
+  <div class="section-label">2 · Pages</div>
+  <h2>The four Luxembourg pages, at their existing paths</h2>
+  <p class="lead">These pages exist today on www.ashth.eu and are linked from everything we have printed and sent. Rebuild them in your design system, but <strong style="color:var(--text);">keep the paths, the content and the behaviours listed here</strong>. Source files, images and videos are in the public repository <a href="https://github.com/benzenoe/ashth.eu" style="color:var(--blue);">github.com/benzenoe/ashth.eu</a>; take them from there rather than retyping. All copy on these pages has been approved by Ashth; change wording only with Kuntal's or my written agreement.</p>
+
+  <div class="spec-table">
+    <table>
+      <thead><tr><th>Path</th><th>What it is</th><th>Must keep</th><th>Replaces / redirects</th></tr></thead>
+      <tbody>
+        <tr><td><code>/about/</code></td><td>About Us for Europe, with the film series: four episodes (<code>about/video/ep1-mine-not-mined.mp4</code> … <code>ep4-the-diamond-test.mp4</code>, plus the ad film) and the player.</td><td>European copy (no country of origin anywhere on the European site, see section 4). Anchors <code>#film</code> and <code>#episode-1</code> … <code>#episode-4</code>, used in emails.</td><td>Becomes the About Us of the European site. <code>/eu/about-us</code> and <code>/about-us</code> on this host 301 → <code>/about/</code>.</td></tr>
+        <tr><td><code>/invitation/</code></td><td>The 3 December launch event page (cover, details, venue, host, “After the launch” band linking to /thank-you/).</td><td>Reads the personal-link parameters <code>#i=</code>, <code>#c=</code> and <code>#n=</code> from the URL fragment and greets the guest. The home page keeps the one-line script that forwards any <code>#i=</code>, <code>#c=</code> or <code>#rsvp</code> fragment to <code>/invitation/</code> (the QR code on 250 printed cards opens https://www.ashth.eu/; personal links open the root with the fragment).</td><td>Is the “Launch Event” / “Events” entry of the European site. The Indian <code>/exhibition</code> page is not linked from this host. <code>/rsvp/</code> 301 → <code>/invitation/</code>.</td></tr>
+        <tr><td><code>/appointment/</code></td><td>Private appointment booking: one hour, one to one with Kuntal, at the guest's home or office, at ASHTH's offices in Luxembourg, or a place Kuntal confirms.</td><td>Fields, backend and texts exactly as in section 3. <code>#n=First</code> pre-fills the name. Private, without obligation; no opening hours shown; no office address shown (sent with the confirmation).</td><td>Replaces <code>/eu/book-an-appointment</code> (returns “Page Not Found” today) and the header “Book An Appointment” modal on this host. Every Book / Book an appointment button on www.ashth.eu links here, including product pages.</td></tr>
+        <tr><td><code>/thank-you/</code></td><td>The post-launch page: thank-you card, the launch privilege (15% off any order over €2,500, until 31 December 2026), appointment call to action, “The evening in pictures”, updates, the film series, Stay connected.</td><td><code>#n=First</code> greeting. The pictures block reads the <code>EVENING_PHOTOS</code> list and <code>img/evening/</code>; the privilege wording is fixed by Ashth. Linked from the 323 follow-up emails and the WhatsApp messages.</td><td>New page on the European site; no equivalent exists on ashth.com.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.4rem;">Also on this host</h3>
+  <ul class="deliverable-list">
+    <li><strong>Home page</strong> <code>/</code>: your European shop home, with the fragment-forwarding script above and a main navigation that contains About, Launch Event (<code>/invitation/</code>) and Book an appointment (<code>/appointment/</code>). Instagram, Facebook and LinkedIn links go to the European accounts (section 4).</li>
+    <li><strong><code>/film/</code></strong>: the launch film page; keep it or 301 → <code>/about/#film</code>.</li>
+    <li><strong><code>/send/</code> and <code>/qr/</code></strong> are internal team tools and are <strong>not</strong> part of the migration. We move them to a separate subdomain before the switch; please leave that DNS record alone.</li>
+    <li><strong>Assets</strong>: about 6 MB of images and 32 MB of video (five MP4 files). Host them on your infrastructure; the email templates reference <code>https://www.ashth.eu/img/email/…</code> and <code>…/img/thanks/…</code>, so those two folders must stay reachable at the same paths after the switch.</li>
+    <li><strong>Fonts</strong>: Lora and Jost (Google Fonts) are shared with your design; Cormorant Garamond and Bodoni Moda appear on the invitation and thank-you pages.</li>
+  </ul>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-label">3 · Booking</div>
+  <h2>The appointment flow keeps its backend</h2>
+  <p class="lead">The booking page is already integrated with Kuntal's working tools, so <strong style="color:var(--text);">nothing needs to be re-engineered</strong>: port the page into your design and keep its JavaScript and API calls as they are.</p>
+
+  <div class="spec-block">
+    <h3><span class="spec-num">3.1</span> What the backend does today</h3>
+    <ul class="deliverable-list">
+      <li>Shows the free one-hour slots, every day between 07:30 and 21:30 Luxembourg time, from tomorrow and up to eight weeks ahead, minus everything that is busy in Kuntal's calendar on mail.ashth.lu.</li>
+      <li>On booking: writes the row to the shared “ASHTH Launch RSVPs” sheet, creates the appointment in Kuntal's calendar, records the guest in her address book, and emails an alert to Kuntal (names starting with “TEST ” alert only me and are marked as tests).</li>
+      <li>If the API is unreachable, the page switches to request mode: the same details are handed to Kuntal as a ready-to-send WhatsApp message (+352 661 860 282) or email (kuntal@ashth.lu).</li>
+    </ul>
+  </div>
+
+  <div class="spec-block">
+    <h3><span class="spec-num">3.2</span> Contract for the front end</h3>
+    <div class="spec-table">
+      <table>
+        <thead><tr><th>Call</th><th>Specification</th></tr></thead>
+        <tbody>
+          <tr><td>Endpoint</td><td>The Google Apps Script web app already used by the page: <code>https://script.google.com/macros/s/AKfycbxiHZ6ortMo3PuUnttFQWG_Ush2nDe5kwSBA8b0xhKaihfrpyXwW4O_LcdYmwzamGHi/exec</code>. It accepts requests from any origin; no key is needed.</td></tr>
+          <tr><td>Availability</td><td><code>GET {endpoint}?a=slots</code> → <code>{ ok: true, tz: "Europe/Luxembourg", minutes: 60, open: … }</code> with the bookable start times. The page's JavaScript renders them; reuse it.</td></tr>
+          <tr><td>Booking</td><td><code>POST {endpoint}</code> with a JSON body <code>{ a: "book", slot: "YYYY-MM-DDTHH:mm", name, email, phone, place, address, interest, note, source, hp }</code>. <code>place</code> is one of <code>confirm</code> (Kuntal confirms the place), <code>visit</code> (the guest's home or office; <code>address</code> required) or <code>ashth</code> (ASHTH's offices in Luxembourg). <code>interest</code> is the comma-separated list of pieces ticked; <code>hp</code> is the honeypot field (named “company” in the form) and must be empty. Response <code>{ ok: true, … }</code> or <code>{ ok: false, code }</code>.</td></tr>
+          <tr><td>Form fields</td><td>Name, mobile / WhatsApp, email, day, time, place (three choices above), address (only for a visit), “I would like to see” (multiple choice), note. No CAPTCHA wall: the honeypot plus server-side checks are in place.</td></tr>
+          <tr><td>Texts</td><td>“One hour, one to one with Kuntal … at your home, your office, our offices in Luxembourg or another quiet place you prefer. Private, and without obligation.” Never show opening hours, a venue, or an office address; the address is sent with the confirmation.</td></tr>
+          <tr><td>Not on this host</td><td>The Google Calendar appointment page run from marketing@ashth.com (its location is the Mumbai office) and the Indian WhatsApp number must not appear on www.ashth.eu.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="why">Why keep it: Kuntal's calendar, address book and alerts already work end to end and have taken live bookings since 5 December. Replacing the backend would mean rebuilding that integration with mail.ashth.lu for no gain.</div>
+  </div>
+</section>
+
+<!-- FIXES -->
+<section id="fixes">
+  <div class="section-label">4 · Fixes</div>
+  <h2>Corrections on the European content, found 6 December</h2>
+  <p class="lead">Everything below was observed on the live ashth.com/eu pages today. Items marked <span class="tag p-critical">before switch</span> must be done before the DNS changes; <span class="tag p-high">30 days</span> items follow within a month of go-live.</p>
+
+  <div class="spec-table">
+    <table>
+      <thead><tr><th>Area</th><th>Found</th><th>Required</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Page titles and descriptions</td><td>“Buy India's Best Lab Grown Diamond Fine Jewellery Online for Women”, “…Online Store in India”, “Contact Ashth – Top Lab Created Diamond Jewellery Brand in India”, on every /eu page checked.</td><td>European titles and descriptions per page, Luxembourg / Europe wording. No country of origin anywhere on the European site (brand rule since 12 November: ASHTH is presented as a global brand).</td><td><span class="tag p-critical">before switch</span></td></tr>
+        <tr><td>Canonical, og:url, hreflang</td><td><code>rel=canonical</code> and <code>og:url</code> on /eu point to https://ashth.com; no hreflang.</td><td>Self-referencing canonical and og:url on every www.ashth.eu page. hreflang pairs on both sites: <code>en</code> → the www.ashth.eu page, <code>en-IN</code> → the ashth.com page, <code>x-default</code> → ashth.com.</td><td><span class="tag p-critical">before switch</span></td></tr>
+        <tr><td>Sitemap and robots</td><td>ashth.com/sitemap.xml lists 5 URLs, none European; ashth.eu has none.</td><td><code>https://www.ashth.eu/sitemap.xml</code> with every European URL (including the four pages above) and a <code>robots.txt</code> on that host with the same disallow list as ashth.com. Google Search Console property for www.ashth.eu, eytan@benzeno.com added as owner, sitemap submitted on go-live day.</td><td><span class="tag p-critical">before switch</span></td></tr>
+        <tr><td>Structured data</td><td>The Organization schema on the European home carries the Mumbai office address and “IN”.</td><td>European entity on this host: Kaleidoscopic Splendor S.à r.l., 5 avenue Gaston Diderich, L-1420 Luxembourg (as in your footer), European contact details, no Mumbai.</td><td><span class="tag p-critical">before switch</span></td></tr>
+        <tr><td>India wording in the copy</td><td>“India” 15 times and “Mumbai” 8 times on the European home; 16 and 7 on About Us; the return policy mentions India 7 times.</td><td>Remove from every page served on www.ashth.eu. About Us is replaced by <code>/about/</code> (section 2).</td><td><span class="tag p-critical">before switch</span></td></tr>
+        <tr><td>Footer links</td><td>A link to the staging host (ashth.weingenious.in/eu/about-us); Facebook profile.php?id=61555633616342 (the Indian page); LinkedIn /company/ashth/ (Indian); policy links without the market prefix that bounce through a 307; “Events” → /exhibition (Indian page title).</td><td>No staging links. Europe accounts only: Instagram @ashth.luxembourg (already right), Facebook <code>profile.php?id=61592490797451</code> (Ashth Europe), LinkedIn <code>/company/ashth-europe</code>. Direct policy links. Events → <code>/invitation/</code>. Recommended: no “Managed &amp; Developed by” credit on the European site.</td><td><span class="tag p-critical">before switch</span></td></tr>
+        <tr><td>Phone and WhatsApp</td><td>Footer shows +352 621 192 412; every launch communication, the booking page and the WhatsApp buttons use +352 661 860 282.</td><td>One number on the European site, the same as on the booking page and in the emails: +352 661 860 282, unless Ashth instructs otherwise in writing.</td><td><span class="tag p-critical">before switch</span></td></tr>
+        <tr><td>Consent and tags</td><td>GTM-N3DL74CL fires GA4 (G-HV77DLJ3G7), Microsoft Clarity and Meta Pixel 1215789016141582 on European visitors with no consent banner. The three European tags of 27 August are not installed.</td><td>A consent platform on www.ashth.eu (Cookiebot, Consent Mode v2, as agreed on 11 September) that blocks every tag until consent. Then the three European tags: Meta Pixel 2824744221232603, Google tag AW-18413406154, LinkedIn Insight 9620658, all consent-gated. The Indian pixel 1215789016141582 must not fire on this host; a separate GTM container or host-based triggers. A separate GA4 data stream for www.ashth.eu is recommended.</td><td><span class="tag p-critical">before switch</span></td></tr>
+        <tr><td>Legal pages</td><td>Privacy, terms, shipping and return policies are the Indian texts.</td><td>European versions on this host: privacy policy naming Kaleidoscopic Splendor S.à r.l. as data controller (GDPR), terms with the 14-day right of withdrawal, European shipping and returns, and a legal notice (company name, registered address, RCS number, VAT number, contact email). Texts come from Ashth / Kuntal; the privacy policy must exist before the consent banner can link to it.</td><td><span class="tag p-critical">before switch</span> privacy, legal notice · <span class="tag p-high">30 days</span> the rest</td></tr>
+        <tr><td>Booking entry points</td><td>/eu/book-an-appointment returns “Page Not Found”; the header button opens a reCAPTCHA modal with no URL.</td><td>All booking buttons on www.ashth.eu, including product pages, link to <code>/appointment/</code> (section 3).</td><td><span class="tag p-critical">before switch</span></td></tr>
+        <tr><td>Language selector</td><td>English only.</td><td>EN / FR / DE selector in the header of the European site, as specified in the July brief.</td><td><span class="tag p-rec">later phase</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CUTOVER -->
+<section id="cutover">
+  <div class="section-label">5 · Cutover</div>
+  <h2>Hostnames, certificates and the DNS switch</h2>
+  <p class="lead">The order matters: the site is built and tested on your server while the public DNS still points to our GitHub Pages site, and the records change only after a written go. Rollback is a five-minute DNS change back.</p>
+
+  <div class="spec-block">
+    <h3><span class="spec-num">5.1</span> Weingenious — prepare the server (no public change yet)</h3>
+    <ol class="steps">
+      <li>Add <strong>www.ashth.eu</strong> and <strong>ashth.eu</strong> as hostnames of the application on your server (Plesk domain aliases and the Host matching in the Next.js middleware), with the routing of section 1.</li>
+      <li>Issue the TLS certificates <strong>before</strong> the switch using <strong>DNS validation</strong>: your Let's Encrypt client gives you <code>_acme-challenge</code> TXT records; add them in the ashth.eu zone at EuroDNS (you have access; Manoj holds the two-factor code). HTTP validation cannot succeed while the domain still points at GitHub. If you prefer HTTP validation, be ready to issue within minutes of the switch; the site must never be reachable over plain HTTP.</li>
+      <li>Build the four pages, the fixes and the redirects of sections 2 to 4.</li>
+      <li>Test with a hosts-file entry (<code>www.ashth.eu → your server IP</code>) and send me the server IP so I can test the same way with <code>curl --resolve</code>. Go through the checklist in section 6 and send it back filled in.</li>
+    </ol>
+  </div>
+
+  <div class="spec-block">
+    <h3><span class="spec-num">5.2</span> Eytan — review and go</h3>
+    <ul class="deliverable-list">
+      <li>I review every item of the checklist on your server, including a test booking (name “TEST …”), the personal-link pages, consent behaviour and the redirects.</li>
+      <li>The day before the switch I lower the TTL of the ashth.eu records to 300 seconds and move the internal team tools to their own subdomain.</li>
+      <li>I confirm the go in writing with the date and hour.</li>
+    </ul>
+  </div>
+
+  <div class="spec-block">
+    <h3><span class="spec-num">5.3</span> The switch at EuroDNS (zone ashth.eu)</h3>
+    <div class="spec-table">
+      <table>
+        <thead><tr><th>Record</th><th>Today (GitHub Pages)</th><th>After the switch</th></tr></thead>
+        <tbody>
+          <tr><td>A &nbsp;@</td><td>185.199.108.153 · 185.199.109.153 · 185.199.110.153 · 185.199.111.153</td><td>Your server's IPv4 (confirm it in writing; 31.97.205.224 is what ashth.com resolves to today)</td></tr>
+          <tr><td>www</td><td>CNAME → benzenoe.github.io.</td><td>A → the same IPv4, or CNAME → a hostname you control</td></tr>
+          <tr><td>MX / mail</td><td>none</td><td>none — ashth.eu has no mailboxes; do not add mail records</td></tr>
+          <tr><td>TXT</td><td>none</td><td>the ACME challenge records from 5.1, plus any Search Console verification</td></tr>
+          <tr><td>Everything else</td><td colspan="2">unchanged. In the <strong>ashth.lu</strong> zone, only the two URL-forward records (@ and www) change destination to https://www.ashth.eu/ as a permanent redirect; the MX, SPF, DKIM and DMARC records of ashth.lu carry Kuntal's mailbox and must not be edited.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:1rem;"><strong>Timing:</strong> a Tuesday, Wednesday or Thursday between 07:00 and 08:00 Luxembourg time, never a Friday or the day before a holiday. Proposed: pages ready for review by <strong>Friday 12 December</strong>, switch on <strong>Tuesday 16 December 2026 at 07:00</strong>, subject to the review.</p>
+    <p><strong>Rollback:</strong> restore the four A records and the www CNAME listed above. Our GitHub Pages site stays deployable until the new site has run for 30 days.</p>
+  </div>
+
+  <div class="spec-block">
+    <h3><span class="spec-num">5.4</span> Within the hour after the switch</h3>
+    <ul class="deliverable-list">
+      <li>Both sides verify the checklist URLs below from a European connection.</li>
+      <li>Weingenious: confirm the certificate is served for both hostnames and auto-renewal is scheduled; submit the sitemap in Search Console.</li>
+      <li>Eytan: switch the Meta and Google campaign destinations and the email templates' image paths if anything changed; watch bookings and alerts for 24 hours.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <div class="section-label">6 · Acceptance</div>
+  <h2>Go-live checklist</h2>
+  <p class="lead">The switch happens when every line verifies on your server (before) and on the public domain (after).</p>
+  <div class="spec-table">
+    <table>
+      <thead><tr><th>#</th><th>Check</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>https://www.ashth.eu/</td><td>200, European home, EUR prices, no “/eu” in any link on the page</td></tr>
+        <tr><td>2</td><td>https://ashth.eu/ and http://www.ashth.eu/</td><td>301 → https://www.ashth.eu/ ; valid certificate on both hostnames</td></tr>
+        <tr><td>3</td><td>https://www.ashth.eu/eu/lab-grown-diamond-rings</td><td>301 → https://www.ashth.eu/lab-grown-diamond-rings</td></tr>
+        <tr><td>4</td><td>https://ashth.com/eu/lab-grown-diamond-rings?x=1</td><td>301 → https://www.ashth.eu/lab-grown-diamond-rings?x=1</td></tr>
+        <tr><td>5</td><td>https://ashth.com/ from a Luxembourg IP</td><td>302 → https://www.ashth.eu/ with a way back to the India site</td></tr>
+        <tr><td>6</td><td>https://www.ashth.eu/ from an Indian IP</td><td>200, stays on the European site</td></tr>
+        <tr><td>7</td><td>/about/ , /about/#episode-3</td><td>European About Us, film player opens episode 3</td></tr>
+        <tr><td>8</td><td>https://www.ashth.eu/#i=352691308458&amp;n=Mireille</td><td>forwards to /invitation/#i=…&amp;n=Mireille and greets “Mireille”</td></tr>
+        <tr><td>9</td><td>/appointment/#n=Test</td><td>name pre-filled, slots load from the API, a booking with name “TEST Cutover” returns ok and reaches Kuntal's calendar and my alert</td></tr>
+        <tr><td>10</td><td>/thank-you/#n=Test</td><td>greets “Test”, privilege text and films present, Europe social links</td></tr>
+        <tr><td>11</td><td>/rsvp/ , /eu/about-us , /about-us</td><td>301 → /invitation/ , /about/ , /about/</td></tr>
+        <tr><td>12</td><td>View source of any page</td><td>self canonical, og:url on www.ashth.eu, hreflang en / en-IN / x-default, no “India” in title or description</td></tr>
+        <tr><td>13</td><td>/sitemap.xml , /robots.txt</td><td>present on www.ashth.eu; sitemap lists the European URLs and the four pages</td></tr>
+        <tr><td>14</td><td>First visit, before consent</td><td>no request to facebook.net, googletagmanager gtag, clarity.ms or licdn; after consent the three European tags fire; pixel 1215789016141582 never fires</td></tr>
+        <tr><td>15</td><td>Footer</td><td>Europe accounts, one phone number, no staging link, European legal pages linked</td></tr>
+        <tr><td>16</td><td>https://ashth.lu/ , https://www.ashth.lu/</td><td>301 → https://www.ashth.eu/ ; kuntal@ashth.lu still receives mail</td></tr>
+        <tr><td>17</td><td>https://www.ashth.eu/img/email/thank-you-card.jpg</td><td>200 — the image paths used by the emails are served</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-blue">
+    <h3>📬 Contacts</h3>
+    <p>Specifications, review and the go: Eytan Benzeno, <a href="mailto:eytan@benzeno.com" style="color:var(--blue);">eytan@benzeno.com</a> · +351 93 999 5889. EuroDNS two-factor code: Manoj Narain. Content and legal details for the European pages: Kuntal Shah. Coordination with the development team: Niky.</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong style="color:var(--white);">Eytan Benzeno</strong> — Digital Marketing & Business Development</p>
+  <p style="margin-top:0.4rem;"><a href="https://eytan.com" style="color:var(--blue); text-decoration:none;">eytan.com</a></p>
+  <div class="confidential-bar">Confidential — Prepared for Ashth (Kaleidoscopic Splendor S.à r.l. · ConsciousCarats Private Limited) and its development team, Weingenious Technocrats</div>
+</footer>
+
+<!-- PDF PREVIEW MODAL -->
+<div id="pdf-modal" style="
+  display:none; position:fixed; inset:0; z-index:1000;
+  background:rgba(0,0,0,0.85); backdrop-filter:blur(6px);
+  flex-direction:column; align-items:center; justify-content:center;
+  padding:1rem;
+">
+  <div style="
+    background:#1a2332; border:1px solid rgba(255,255,255,0.1);
+    border-radius:16px; width:100%; max-width:860px;
+    height:90vh; display:flex; flex-direction:column; overflow:hidden;
+    box-shadow:0 24px 80px rgba(0,0,0,0.6);
+  ">
+    <div style="
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1rem 1.5rem; border-bottom:1px solid rgba(255,255,255,0.08);
+      background:#0d1620; flex-shrink:0;
+    ">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <span style="font-size:1.1rem;">📄</span>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem;color:#f0f4f8;">ASHTH-EU-Domain-Cutover-Brief.pdf</div>
+          <div style="font-size:0.75rem;color:#8899aa;">ashth.eu Domain Cutover Brief — Preview</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <a href="ASHTH-EU-Domain-Cutover-Brief.pdf" download style="
+          display:inline-flex;align-items:center;gap:0.5rem;
+          background:#2B6166;color:#fff;text-decoration:none;
+          padding:0.5rem 1.1rem;border-radius:8px;
+          font-weight:600;font-size:0.85rem;transition:opacity 0.2s;
+        " onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+          ⬇ Download
+        </a>
+        <button onclick="closePdfModal()" style="
+          background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+          color:#8899aa;cursor:pointer;width:36px;height:36px;border-radius:8px;
+          font-size:1.1rem;display:flex;align-items:center;justify-content:center;
+          transition:all 0.2s;
+        " onmouseover="this.style.color='#f0f4f8';this.style.borderColor='rgba(255,255,255,0.3)'"
+           onmouseout="this.style.color='#8899aa';this.style.borderColor='rgba(255,255,255,0.12)'">✕</button>
+      </div>
+    </div>
+    <iframe
+      id="pdf-iframe"
+      src=""
+      style="flex:1;width:100%;border:none;background:#fff;"
+      title="ASHTH Website Advisory Brief Preview"
+    ></iframe>
+  </div>
+</div>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const next = current === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('ashth-theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('ashth-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+
+function openPdfModal() {
+  const modal = document.getElementById('pdf-modal');
+  const iframe = document.getElementById('pdf-iframe');
+  if (!iframe.src || iframe.src === window.location.href) {
+    iframe.src = 'ASHTH-EU-Domain-Cutover-Brief.pdf';
+  }
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closePdfModal() {
+  document.getElementById('pdf-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.getElementById('pdf-modal').addEventListener('click', function(e) {
+  if (e.target === this) closePdfModal();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closePdfModal();
+});
+</script>
+</body>
+</html>
